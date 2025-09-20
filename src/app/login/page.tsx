@@ -15,8 +15,8 @@ import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 
 const formSchema = z.object({
-  email: z.string().email({ message: 'Please enter a valid email address.' }),
-  password: z.string().min(6, { message: 'Password must be at least 6 characters.' }),
+  phone: z.string().min(10, { message: 'Please enter a valid phone number.' }),
+  otp: z.string().optional(),
 });
 
 export default function LoginPage() {
@@ -24,28 +24,41 @@ export default function LoginPage() {
   const { login } = useAuth();
   const { toast } = useToast();
   const [error, setError] = useState<string | null>(null);
+  const [otpSent, setOtpSent] = useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      email: '',
-      password: '',
+      phone: '',
+      otp: '',
     },
   });
 
+  const handleSendOtp = () => {
+    // In a real app, you'd trigger the OTP sending logic here.
+    const phone = form.getValues('phone');
+    if (phone.length >= 10) {
+      setError(null);
+      setOtpSent(true);
+      toast({ title: 'OTP Sent', description: 'Check your phone for the one-time password.' });
+    } else {
+      form.trigger('phone');
+    }
+  };
+
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     setError(null);
-    // This is a mock login. In a real app, you'd call an API.
-    if (values.email === 'test@example.com' && values.password === 'password') {
+    // This is a mock login. In a real app, you'd verify the OTP.
+    if (otpSent && values.otp && values.otp.length === 6) {
       login({
         name: 'Test User',
-        phone: '123-456-7890',
+        phone: values.phone,
         address: '123 Main St, Anytown USA',
       });
       toast({ title: 'Login Successful', description: "Welcome back!" });
       router.push('/account');
     } else {
-      setError('Invalid email or password. Please try again.');
+      setError('Invalid OTP. Please try again.');
     }
   };
 
@@ -54,7 +67,7 @@ export default function LoginPage() {
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle className="font-headline text-3xl">Welcome Back</CardTitle>
-          <CardDescription>Sign in to access your account.</CardDescription>
+          <CardDescription>Sign in to access your account using your phone number.</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -62,31 +75,38 @@ export default function LoginPage() {
               {error && <Alert variant="destructive"><AlertDescription>{error}</AlertDescription></Alert>}
               <FormField
                 control={form.control}
-                name="email"
+                name="phone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>Phone Number</FormLabel>
                     <FormControl>
-                      <Input placeholder="you@example.com" {...field} />
+                      <Input placeholder="123-456-7890" {...field} disabled={otpSent} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-              <FormField
-                control={form.control}
-                name="password"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Password</FormLabel>
-                    <FormControl>
-                      <Input type="password" placeholder="••••••••" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <Button type="submit" className="w-full font-bold" size="lg">Sign In</Button>
+              {otpSent && (
+                <FormField
+                  control={form.control}
+                  name="otp"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>One-Time Password (OTP)</FormLabel>
+                      <FormControl>
+                        <Input placeholder="••••••" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
+              
+              {!otpSent ? (
+                 <Button type="button" className="w-full font-bold" size="lg" onClick={handleSendOtp}>Send OTP</Button>
+              ) : (
+                <Button type="submit" className="w-full font-bold" size="lg">Verify & Sign In</Button>
+              )}
             </form>
           </Form>
           <p className="mt-6 text-center text-sm text-muted-foreground">
