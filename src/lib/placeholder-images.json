@@ -1,3 +1,29 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    { "id": "shoe-1-1", "description": "Front view of Stellaris Leather Boots", "imageUrl": "https://picsum.photos/seed/s11/600/800", "imageHint": "leather boots" },
+    { "id": "shoe-1-2", "description": "Side view of Stellaris Leather Boots", "imageUrl": "https://picsum.photos/seed/s12/600/800", "imageHint": "leather boots side" },
+    { "id": "shoe-1-3", "description": "Detail shot of Stellaris Leather Boots", "imageUrl": "https://picsum.photos/seed/s13/600/800", "imageHint": "boot detail" },
+    { "id": "bag-1-1", "description": "Front view of Orion Crossbody Bag", "imageUrl": "https://picsum.photos/seed/b11/600/800", "imageHint": "crossbody bag" },
+    { "id": "bag-1-2", "description": "Angled view of Orion Crossbody Bag", "imageUrl": "https://picsum.photos/seed/b12/600/800", "imageHint": "leather bag" },
+    { "id": "bag-1-3", "description": "Inside view of Orion Crossbody Bag", "imageUrl": "https://picsum.photos/seed/b13/600/800", "imageHint": "bag open" },
+    { "id": "watch-1-1", "description": "Front view of Chronos Automatic Watch", "imageUrl": "https://picsum.photos/seed/w11/600/800", "imageHint": "automatic watch" },
+    { "id": "watch-1-2", "description": "Side view of Chronos Automatic Watch", "imageUrl": "https://picsum.photos/seed/w12/600/800", "imageHint": "watch side" },
+    { "id": "watch-1-3", "description": "Clasp of Chronos Automatic Watch", "imageUrl": "https://picsum.photos/seed/w13/600/800", "imageHint": "watch clasp" },
+    { "id": "wallet-1-1", "description": "Front view of Aura Minimalist Wallet", "imageUrl": "https://picsum.photos/seed/wa11/600/800", "imageHint": "leather wallet" },
+    { "id": "wallet-1-2", "description": "Open view of Aura Minimalist Wallet", "imageUrl": "https://picsum.photos/seed/wa12/600/800", "imageHint": "wallet open" },
+    { "id": "wallet-1-3", "description": "Card slots of Aura Minimalist Wallet", "imageUrl": "https://picsum.photos/seed/wa13/600/800", "imageHint": "wallet detail" },
+    { "id": "shoe-2-1", "description": "Top view of Nova Suede Loafers", "imageUrl": "https://picsum.photos/seed/s21/600/800", "imageHint": "suede loafers" },
+    { "id": "shoe-2-2", "description": "Side view of Nova Suede Loafers", "imageUrl": "https://picsum.photos/seed/s22/600/800", "imageHint": "loafers side" },
+    { "id": "shoe-2-3", "description": "Heel detail of Nova Suede Loafers", "imageUrl": "https://picsum.photos/seed/s23/600/800", "imageHint": "shoe heel" },
+    { "id": "bag-2-1", "description": "Front view of Eclipse Leather Tote", "imageUrl": "https://picsum.photos/seed/b21/600/800", "imageHint": "leather tote" },
+    { "id": "bag-2-2", "description": "Angled view of Eclipse Leather Tote", "imageUrl": "https://picsum.photos/seed/b22/600/800", "imageHint": "large bag" },
+    { "id": "bag-2-3", "description": "Detail of Eclipse Leather Tote handle", "imageUrl": "https://picsum.photos/seed/b23/600/800", "imageHint": "tote handle" },
+    { "id": "shoe-3-1", "description": "Side view of Apex Runner Sneakers", "imageUrl": "https://picsum.photos/seed/s31/600/800", "imageHint": "fashion sneakers" },
+    { "id": "shoe-3-2", "description": "Top-down view of Apex Runner Sneakers", "imageUrl": "https://picsum.photos/seed/s32/600/800", "imageHint": "running shoes" },
+    { "id": "shoe-3-3", "description": "Sole detail of Apex Runner Sneakers", "imageUrl": "https://picsum.photos/seed/s33/600/800", "imageHint": "sneaker sole" },
+    { "id": "watch-2-1", "description": "Front view of Titanium Chronograph", "imageUrl": "https://picsum.photos/seed/w21/600/800", "imageHint": "chronograph watch" },
+    { "id": "watch-2-2", "description": "Crown detail of Titanium Chronograph", "imageUrl": "https://picsum.photos/seed/w22/600/800", "imageHint": "watch crown" },
+    { "id": "watch-2-3", "description": "Watch face of Titanium Chronograph", "imageUrl": "https://picsum.photos/seed/w23/600/800", "imageHint": "watch face" },
+    { "id": "hero-image", "description": "Abstract fashion background", "imageUrl": "https://picsum.photos/seed/hero/1920/1080", "imageHint": "fashion abstract" }
+  ]
 }
