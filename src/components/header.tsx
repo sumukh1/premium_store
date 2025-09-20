@@ -8,6 +8,7 @@ import { useCart } from '@/contexts/cart-context';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Logo } from './icons/logo';
+import { ThemeToggle } from './theme-toggle';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -52,6 +53,7 @@ export function Header() {
             </div>
           </div>
           <nav className="flex items-center">
+             <ThemeToggle />
             <Link href="/cart">
               <Button variant="ghost" size="icon">
                 <BaggageClaim className="h-5 w-5" />
